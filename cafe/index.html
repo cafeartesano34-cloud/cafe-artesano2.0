@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Café Artesano | Menú de la casa</title>
+  <meta name="description" content="Café, bebidas, malteadas, postres y productos de la casa." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rye&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ============ NAVEGACIÓN ============ -->
+  <header class="header" id="header">
+    <nav class="nav container" aria-label="Principal">
+      <a href="#inicio" class="logo" aria-label="Café Artesano, inicio">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="9" ry="13" transform="rotate(30 16 16)"/><path d="M10 26c4-6 8-14 12-20" /></svg>
+        <span>Café Artesano</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navMenu">
+        <li><a href="#concepto">Concepto</a></li>
+        <li><a href="#menu">Menú</a></li>
+        <li><a href="#destacados">Destacados</a></li>
+        <li><a href="#visitanos">Visítanos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#menu" class="btn btn-primary btn-sm">Ver menú</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio">
+      <img src="img/inicio.jpg" alt="Cappuccino artesanal junto a croissants y granos de café" class="hero-img" width="1600" height="1008" fetchpriority="high" />
+      <div class="hero-overlay"></div>
+      <div class="hero-content container">
+        <p class="eyebrow">Menú de la casa</p>
+        <h1>Café Artesano</h1>
+        <p class="hero-sub">Café, bebidas, malteadas, postres y productos de la casa.</p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-primary">Ver el menú</a>
+          <a href="#visitanos" class="btn btn-ghost">Visítanos</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NUESTRO CONCEPTO ============ -->
+    <section class="section about" id="concepto">
+      <div class="container about-grid">
+        <div class="about-img reveal">
+          <img src="img/about.jpg" alt="Preparación de café filtrado en Café Artesano" loading="lazy" />
+        </div>
+        <div class="about-text reveal">
+          <p class="eyebrow">Nuestro concepto</p>
+          <h2>Todo se prepara en la casa</h2>
+          <p>Somos una cafetería artesanal donde cada producto sale de nuestra propia cocina: café molido y en grano, malteadas, vinos de frutas, yogur de ordeño, postres de panadería y productos naturales como miel, jalea real, polen y propóleo.</p>
+          <ul class="about-points">
+            <li>Café molido y en grano, en tostado fuerte o suave</li>
+            <li>Yogur artesanal de leche entera de ordeño pasteurizada</li>
+            <li>Vinos artesanales de café, ciruela, fresa y flor de Jamaica</li>
+            <li>Miel, jalea real, polen y propóleo de la casa</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- ============ MENÚ ============ -->
+    <section class="section menu" id="menu">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Preparados para disfrutar sin prisa</p>
+          <h2>Los clásicos de la casa</h2>
+          <p class="note">Precios en pesos colombianos (COP).</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Categorías del menú" id="menuTabs"></div>
+        <div class="menu-grid" id="menuGrid" role="tabpanel" aria-live="polite"></div>
+
+        <!-- ============ FOTOS DE LOS 39 PRODUCTOS ============
+             Cada producto del menú tiene aquí su etiqueta <img>.
+             Para cambiar una foto, guarda tu imagen en img/productos/ con el nombre indicado en "src".
+             Este bloque no se muestra por sí solo: script.js toma de aquí la foto de cada tarjeta.
+             Si un archivo aún no existe, la tarjeta muestra una foto provisional. -->
+        <template id="productImages">
+          <!-- ===== 1. Café (4) ===== -->
+          <img data-product="Café fuerte molido" src="img/productos/café/cafe-fuerte-molido.jpg" alt="Café fuerte molido" />
+          <img data-product="Café suave molido" src="img/productos/café/cafe-sueve-molido.jpg" alt="Café suave molido" />
+          <img data-product="Café en grano fuerte y suave" src="img/productos/café/cafe-en-grano-fuerte-y-suave.jpg.jpg" alt="Café en grano fuerte y suave" />
+          <img data-product="Café orgánico" src="img/productos/café/cafe-organico.jpg.jpg" alt="Café orgánico" />
+
+          <!-- ===== 2. Helado (malteadas) (4) ===== -->
+          <img data-product="Malteada Café" src="img/productos/helados_malteadas/malteda-cafe.jpg" alt="Malteada Café" />
+          <img data-product="Malteada de fresa" src="img/productos/helados_malteadas/malteda-de-fresa.jpg" alt="Malteada de fresa" />
+          <img data-product="Malteada de vainilla" src="img/productos/helados_malteadas/malteada_de_vainilla.jpg" alt="Malteada de vainilla" />
+          <img data-product="Malteada de chocolate" src="img/productos/helados_malteadas/malteada_de_chocolate.jpg" alt="Malteada de chocolate" />
+
+          <!-- ===== 3. Aperitivos (5) ===== -->
+          <img data-product="Vino de café" src="img/productos/aperitivos/vino-de-cafe.jpg" alt="Vino de café" />
+          <img data-product="Vino de ciruela" src="img/productos/aperitivos/vino-de-ciruela.jpg" alt="Vino de ciruela" />
+          <img data-product="Vino de fresa" src="img/productos/aperitivos/vino-de-fresa.jpg" alt="Vino de fresa" />
+          <img data-product="Vino de flor de Jamaica" src="img/productos/aperitivos/vino-de-flor-de-jamaica.jpg" alt="Vino de flor de Jamaica" />
+          <img data-product="Vino de coroso" src="img/productos/aperitivos/vino-de-coroso.jpg" alt="Vino de coroso" />
+
+          <!-- ===== 4. Bebidas (8) ===== -->
+          <img data-product="Capuchino" src="img/productos/bebidas/capuchino.jpg" alt="Capuchino" />
+          <img data-product="Espresso" src="img/productos/bebidas/espresso.jpg" alt="Espresso" />
+          <img data-product="Tinto" src="img/productos/bebidas/tinto.jpg" alt="Tinto" />
+          <img data-product="Frappé" src="img/productos/bebidas/frappe.jpg" alt="Frappé" />
+          <img data-product="Mocachino" src="img/productos/bebidas/mocachino.jpg" alt="Mocachino" />
+          <img data-product="Chocolate" src="img/productos/bebidas/chocolate.jpg" alt="Chocolate" />
+          <img data-product="Jugos naturales de frutas" src="img/productos/bebidas/jugos-naturales-de-frutas.jpg" alt="Jugos naturales de frutas" />
+          <img data-product="Yogur artesanal" src="img/productos/bebidas/yogur-artesanal.jpg" alt="Yogur artesanal" />
+
+          <!-- ===== 5. Postres y productos de la casa (7) ===== -->
+          <img data-product="Jalea real" src="img/productos/postresy%20otros/jale-real.jpg" alt="Jalea real" />
+          <img data-product="Miel" src="img/productos/postresy%20otros/miel.jpg" alt="Miel" />
+          <img data-product="Polen" src="img/productos/postresy%20otros/polen.jpg" alt="Polen" />
+          <img data-product="Propóleo" src="img/productos/postresy%20otros/propoleo.jpg" alt="Propóleo" />
+          <img data-product="Oblea básica" src="img/productos/postresy%20otros/oblea-basica.jpg" alt="Oblea básica" />
+          <img data-product="Oblea especial" src="img/productos/postresy%20otros/oblea-especial.jpg" alt="Oblea especial" />
+          <img data-product="Arequipe y dulce de leche" src="img/productos/postresy%20otros/arequipe-y-dulce-de-leche.jpeg" alt="Arequipe y dulce de leche" />
+
+          <!-- ===== 6. Panadería (11) ===== -->
+          <img data-product="Muffin de café y ciruela" src="img/productos/panaderia/reposteria/muffin-de-cafe-y-ciruela.jpg" alt="Muffin de café y ciruela" />
+          <img data-product="Almojábanas" src="img/productos/panaderia/reposteria/almojabanas.jpg" alt="Almojábanas" />
+          <img data-product="Galletas de ciruela" src="img/productos/panaderia/reposteria/galletas-de-ciruela.jpg" alt="Galletas de ciruela" />
+          <img data-product="Pudín de ciruela" src="img/productos/panaderia/reposteria/pudin-de-ciruela.jpg" alt="Pudín de ciruela" />
+          <img data-product="Pudín de café" src="img/productos/panaderia/reposteria/pudin-de-cafe.jpg" alt="Pudín de café" />
+          <img data-product="Mini galletas de café" src="img/productos/panaderia/reposteria/mini-galletas-de-cafe.jpg" alt="Mini galletas de café" />
+          <img data-product="Brownie" src="img/productos/panaderia/reposteria/brownie.jpg" alt="Brownie" />
+          <img data-product="Yucaditos" src="img/productos/panaderia/reposteria/yucaditos.jpg" alt="Yucaditos" />
+          <img data-product="Perlas de yuca y queso" src="img/productos/panaderia/reposteria/perlas-de-yuca-y-queso.jpg" alt="Perlas de yuca y queso" />
+          <img data-product="Pan de café" src="img/productos/panaderia/reposteria/pan-de-cafe.jpg" alt="Pan de café" />
+          <img data-product="Maní" src="img/productos/panaderia/reposteria/mani.jpg" alt="Maní" />
+        </template>
+      </div>
+    </section>
+
+    <!-- ============ PRODUCTOS DESTACADOS ============ -->
+    <section class="section featured" id="destacados">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Productos destacados</p>
+          <h2>Los favoritos de la casa</h2>
+        </div>
+        <div class="featured-grid" id="featuredGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ GALERÍA ============ -->
+    <section class="section gallery-sec" id="galeria">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Galería</p>
+          <h2>Café Artesano</h2>
+        </div>
+        <div class="gallery">
+          <figure class="g-wide reveal"><img src="img/interior.jpg" alt="Interior acogedor de la cafetería" loading="lazy" /></figure>
+          <figure class="reveal"><img src="img/about.jpg" alt="Bebidas de café" loading="lazy" /></figure>
+          <figure class="g-tall reveal"><img src="img/drinks.jpg" alt="Preparación de café filtrado" loading="lazy" /></figure>
+          <figure class="reveal"><img src="img/hero.jpg" alt="Panes recién horneados" loading="lazy" /></figure>
+          <figure class="reveal"><img src="img/cakes.jpeg" alt="Postres artesanales" loading="lazy" /></figure>
+          <figure class="g-wide reveal"><img src="img/sweets.jpg" alt="Galletas, brownies y alfajores" loading="lazy" /></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VISÍTANOS ============ -->
+    <section class="section contact" id="visitanos">
+      <div class="container contact-grid">
+        <div class="reveal">
+          <p class="eyebrow">Visítanos</p>
+          <h2>Te esperamos</h2>
+          <dl class="contact-list">
+            <div><dt>Dirección</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=Calle%205%20No.%2013%20-%20177" target="_blank" rel="noopener">Calle 5 No. 13 - 177</a></dd></div>
+            <div><dt>Horario</dt><dd>Todos los días, de 8 am a 6 pm</dd></div>
+          </dl>
+          <div class="contact-actions">
+            <a class="btn btn-outline" href="https://www.facebook.com/cafearomadeorigen" target="_blank" rel="noopener">Facebook</a>
+            <a class="btn btn-outline" href="https://www.instagram.com/cafearomadeorigen" target="_blank" rel="noopener">Instagram</a>
+          </div>
+        </div>
+        <div class="reveal" id="contacto">
+          <p class="eyebrow">Contacto</p>
+          <h2>Escríbenos o llámanos</h2>
+          <dl class="contact-list">
+            <div><dt>Teléfono</dt><dd><a href="tel:+573205657444">320 565 7444</a></dd></div>
+            <div><dt>Correo</dt><dd><a href="mailto:dianamejiaf97@gmail.com">dianamejiaf97@gmail.com</a></dd></div>
+          </dl>
+          <div class="contact-actions">
+            <a class="btn btn-olive" href="https://wa.me/573205657444?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Caf%C3%A9%20Artesano" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+            <a class="btn btn-outline" href="mailto:dianamejiaf97@gmail.com">Enviar correo</a>
+          </div>
+        </div>
+      </div>
+      <div class="container map-wrap reveal">
+        <iframe class="map" title="Ubicación de Café Artesano en Google Maps" src="https://www.google.com/maps?q=10.725516,-74.912685&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <a class="btn btn-outline btn-sm map-link" href="https://www.google.com/maps/search/?api=1&query=10.725516%2C-74.912685" target="_blank" rel="noopener">Abrir en Maps</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ PIE DE PÁGINA ============ -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#inicio" class="logo logo-light">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="9" ry="13" transform="rotate(30 16 16)"/><path d="M10 26c4-6 8-14 12-20" /></svg>
+          <span>Café Artesano</span>
+        </a>
+        <p>Café, bebidas, malteadas, postres y productos de la casa.</p>
+      </div>
+      <nav aria-label="Pie de página">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#concepto">Concepto</a></li>
+          <li><a href="#menu">Menú</a></li>
+          <li><a href="#destacados">Destacados</a></li>
+          <li><a href="#visitanos">Visítanos</a></li> 
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h4>Horario</h4>
+        <p>Todos los días, de 8 am a 6 pm<br><a class="btn btn-outline" href="https://goo.gl"target="_blank"rel="noopener">Calle 5 No. 13 - 177></a>
+</a>
+</p>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="tel:+573205657444">320 565 7444</a></li>
+          <li>
+            <a href="mailto:dianamejiaf97@gmail.com">dianamejiaf97@gmail.com</a>
+          </li>
+        </ul>
+        <!-- Botón de WhatsApp del pie: cambia 573205657444 por [NÚMERO] con código de país -->
+        <a class="btn btn-olive btn-sm" style="margin-top:1rem" href="https://wa.me/573205657444?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Caf%C3%A9%20Artesano" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <p class="copy container">© <span id="year"></span> Café Artesano. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- Vista ampliada de producto -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada del producto" hidden>
+    <div class="lb-box">
+      <button type="button" class="lb-close" id="lbClose" aria-label="Cerrar">&times;</button>
+      <img id="lbImg" src="" alt="">
+      <div class="lb-info"><h3 id="lbTitle"></h3><p id="lbDesc"></p><div id="lbPrice"></div></div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
